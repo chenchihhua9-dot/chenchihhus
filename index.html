@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>追求意圖測驗 | Intentions to Pursue（課堂練習）</title>
+<title>Intentions to Pursue Questionnaire | 追求意圖測驗</title>
 <style>
-  :root{--ink:#1c2333;--blue:#1f3a8a;--line:#d9deea;--soft:#f3f5fb;--warn:#b3186d;--warnbg:#fdf0f7}
+  :root{--ink:#1c2333;--blue:#1f3a8a;--line:#d9deea;--soft:#f3f5fb;--warn:#b3186d;--warnbg:#fdf0f7;--mute:#6b7389}
   *{box-sizing:border-box}
   body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:18px;line-height:1.7}
   header{border-bottom:3px solid var(--blue);padding:18px 16px 12px}
   .wrap{max-width:760px;margin:0 auto}
+  header .wrap{position:relative;padding-right:150px}
   h1{margin:0;font-size:24px;line-height:1.4;color:var(--blue)}
   header p{margin:4px 0 0;color:#4a5370;font-size:15px}
+  #lang{position:absolute;right:0;top:0;font:inherit;font-size:15px;font-weight:700;padding:8px 14px;border-radius:999px;border:2px solid #6d3fc4;background:#fff;color:#6d3fc4;cursor:pointer}
   main{padding:20px 16px 60px}
   section{display:none}
   section.on{display:block}
@@ -20,8 +22,13 @@
   .box.w{background:var(--warnbg);border-left-color:var(--warn)}
   .box strong.t{display:block;color:var(--blue)}
   .box.w strong.t{color:var(--warn)}
-  .en{color:#4a5370;font-size:16px}
   .src{font-size:14px;color:#4a5370;word-break:break-word}
+  /* English is the main language. Chinese appears below it only in bilingual mode. */
+  .zh{display:none;color:var(--mute);font-size:.92em;line-height:1.6;margin-top:2px;font-weight:400}
+  body.bi .zh{display:block}
+  body.bi .zh.inl{display:inline}
+  .zh.inl::before{content:" | "}
+  p.zhp{margin:2px 0 10px}
   .item{border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0}
   .item.miss{border-color:var(--warn);background:var(--warnbg)}
   .q{font-weight:600;margin:0 0 10px}
@@ -30,76 +37,90 @@
   .scale input{position:absolute;opacity:0;pointer-events:none}
   .scale label:has(input:checked){background:var(--blue);border-color:var(--blue);color:#fff}
   .scale label:has(input:focus-visible){outline:3px solid #6d3fc4}
-  .ends{display:flex;justify-content:space-between;font-size:13px;color:#4a5370;margin-top:4px}
-  button.main{font:inherit;font-weight:700;font-size:18px;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px 22px;cursor:pointer;margin-top:10px}
+  .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+  .ends span{display:block}
+  .ends .zh{font-size:12px}
+  button.main{font:inherit;font-weight:700;font-size:18px;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px 22px;cursor:pointer;margin-top:10px;text-align:left}
   button.main[disabled]{opacity:.5;cursor:default}
   .err{color:var(--warn);font-weight:700;margin:8px 0}
+  .err .zh{color:var(--warn);opacity:.85}
+  #saveMsg{color:#4a5370}
+  #saveMsg.bad{color:var(--warn);font-weight:700}
+  #saveMsg.bad .zh{color:var(--warn);opacity:.85;font-weight:400}
   .score{font-size:36px;font-weight:800;color:var(--blue);line-height:1.2}
   table{border-collapse:collapse;width:100%;margin:12px 0}
-  td,th{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  td,th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
   th{background:var(--soft);color:var(--blue)}
+  @media (max-width:560px){header .wrap{padding-right:0}#lang{position:static;margin-bottom:10px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <h1>追求意圖測驗</h1>
-  <p>Intentions to Pursue｜課堂練習用</p>
+  <button id="lang" type="button" aria-pressed="false">English + 中文</button>
+  <h1>Intentions to Pursue Questionnaire<span class="zh">追求意圖測驗</span></h1>
+  <p>For class practice<span class="zh inl">課堂練習用</span></p>
 </div></header>
 <main><div class="wrap">
 
-<!-- 1 說明與同意 -->
+<!-- 1 Instructions and consent -->
 <section id="s1" class="on">
-  <h2>說明與同意</h2>
-  <p>請先閱讀下面這家公司的簡介，想像你正在找工作、剛看到這家公司的徵才資料。接著請依照你的真實想法，回答 5 個關於這家公司的敘述，沒有對錯之分。作答約需 2 分鐘。</p>
+  <h2>Instructions and consent<span class="zh">說明與同意</span></h2>
+  <p>Please read the short description of the company below and imagine that you are looking for a job and have just seen its recruitment materials. Then answer 5 statements about this company according to what you really think. There are no right or wrong answers. It takes about 2 minutes.
+    <span class="zh">請先閱讀下面這家公司的簡介，想像你正在找工作、剛看到這家公司的徵才資料。接著請依照你的真實想法，回答 5 個關於這家公司的敘述，沒有對錯之分。作答約需 2 分鐘。</span></p>
   <div class="box">
-    <strong class="t">公司簡介（虛構公司，僅供課堂練習）</strong>
-    <p>青禾科技股份有限公司（Qinghe Technology Co.）是一家總部位於台北、員工約 800 人的軟體公司，開發給中小型零售業使用的庫存與訂單管理系統。公司提供彈性上下班時間、每年 40 小時的進修補助，以及新人導師制度。目前正在招募各科系畢業生擔任助理工程師、客服專員與行銷企劃。</p>
-    <p class="en">Qinghe Technology Co. is a Taipei-based software company with about 800 employees that builds inventory and order management systems for small and mid-sized retailers. It offers flexible working hours, 40 hours of paid training per year, and a mentoring program for new hires. It is currently recruiting graduates from all majors as assistant engineers, customer-service specialists, and marketing planners.</p>
+    <strong class="t">About the company (fictional, for class practice only)<span class="zh">公司簡介（虛構公司，僅供課堂練習）</span></strong>
+    <p>Qinghe Technology Co. is a Taipei-based software company with about 800 employees that builds inventory and order management systems for small and mid-sized retailers. It offers flexible working hours, 40 hours of paid training per year, and a mentoring program for new hires. It is currently recruiting graduates from all majors as assistant engineers, customer-service specialists, and marketing planners.
+      <span class="zh">青禾科技股份有限公司（Qinghe Technology Co.）是一家總部位於台北、員工約 800 人的軟體公司，開發給中小型零售業使用的庫存與訂單管理系統。公司提供彈性上下班時間、每年 40 小時的進修補助，以及新人導師制度。目前正在招募各科系畢業生擔任助理工程師、客服專員與行銷企劃。</span></p>
   </div>
   <div class="box w">
-    <strong class="t">關於你的資料</strong>
-    本頁不蒐集姓名、學號、Email 與電話，只記錄你的作答內容、作答時間與系統自動產生的匿名編號。你可以隨時關閉頁面，未按「送出」就不會留下任何紀錄。
+    <strong class="t">About your data<span class="zh">關於你的資料</span></strong>
+    This page does not collect names, student IDs, email addresses or phone numbers. It records only your answers, the time you submit them, and an anonymous ID generated by the system. You can close this page at any time. Nothing is recorded unless you press “Submit”.
+    <span class="zh">本頁不蒐集姓名、學號、Email 與電話，只記錄你的作答內容、作答時間與系統自動產生的匿名編號。你可以隨時關閉頁面，未按「送出」就不會留下任何紀錄。</span>
   </div>
   <div class="box">
-    <strong class="t">量表來源</strong>
-    <span class="src">本測驗為 Highhouse, Lievens 與 Sinar 所發展之組織吸引力量表（Organizational Attraction）中的「追求意圖」（Intentions to pursue）分量表。題目為英文原文，未經改寫。<br>
+    <strong class="t">Source of the scale<span class="zh">量表來源</span></strong>
+    <span class="src">This questionnaire is the “Intentions to pursue” subscale of the Organizational Attraction scale developed by Highhouse, Lievens, and Sinar. The items are shown in their original English wording and have not been altered.<br>
     Highhouse, S., Lievens, F., &amp; Sinar, E. F. (2003). Measuring attraction to organizations. <i>Educational and Psychological Measurement, 63</i>(6), 986–1001. https://doi.org/10.1177/0013164403258403<br>
-    作者接受稿標示為 CC BY-NC-ND 4.0，本頁僅供課堂非商業練習。</span>
+    The author-accepted manuscript is marked CC BY-NC-ND 4.0. This page is for non-commercial class practice only.
+    <span class="zh">本測驗為 Highhouse、Lievens 與 Sinar 所發展之組織吸引力量表（Organizational Attraction）中的「追求意圖」（Intentions to pursue）分量表。題目為英文原文，未經改寫。作者接受稿標示為 CC BY-NC-ND 4.0，本頁僅供課堂非商業練習。</span></span>
   </div>
-  <button class="main" id="start" type="button">我已閱讀並同意，開始作答</button>
+  <button class="main" id="start" type="button">I have read this and agree. Start<span class="zh inl">我已閱讀並同意，開始作答</span></button>
 </section>
 
-<!-- 2 題目 -->
+<!-- 2 Questions -->
 <section id="s2">
-  <h2>題目</h2>
-  <p>請依你對上述青禾科技的看法作答。<br><span class="en">1 = Strongly disagree，5 = Strongly agree</span></p>
+  <h2>Questions<span class="zh">題目</span></h2>
+  <p>Please answer according to what you think about Qinghe Technology.<br>1 = Strongly disagree, 5 = Strongly agree
+    <span class="zh">請依你對上述青禾科技的看法作答。1 = 非常不同意，5 = 非常同意</span></p>
   <form id="form" novalidate></form>
   <div class="err" id="err" role="alert"></div>
-  <button class="main" id="submit" type="button">送出</button>
+  <button class="main" id="submit" type="button">Submit<span class="zh inl">送出</span></button>
 </section>
 
-<!-- 3 結果 -->
+<!-- 3 Result -->
 <section id="s3">
-  <h2>謝謝你的作答</h2>
-  <p id="saveMsg" class="en"></p>
+  <h2>Thank you<span class="zh">謝謝你的作答</span></h2>
+  <p id="saveMsg"></p>
   <table>
-    <tr><th>總分（5 到 25）</th><td><span class="score" id="total"></span></td></tr>
-    <tr><th>平均（1 到 5）</th><td><span class="score" id="mean"></span></td></tr>
-    <tr><th>分段</th><td id="band"></td></tr>
+    <tr><th>Total score (5–25)<span class="zh">總分（5 到 25）</span></th><td><span class="score" id="total"></span></td></tr>
+    <tr><th>Mean (1–5)<span class="zh">平均（1 到 5）</span></th><td><span class="score" id="mean"></span></td></tr>
+    <tr><th>Level<span class="zh">分段</span></th><td id="band"></td></tr>
   </table>
   <p id="bandText"></p>
   <div class="box">
-    <strong class="t">補充說明</strong>
-    分數越高，代表越傾向追求這家公司的工作機會。這份分數只反映你對「這家虛構公司」的反應，不是能力或性格測驗，也不能用來做任何判斷。分段是課堂練習自訂的，不是原論文的標準。
+    <strong class="t">Note<span class="zh">補充說明</span></strong>
+    A higher score means a stronger tendency to pursue a job at this company. The score reflects only your reaction to this fictional company. It is not a test of ability or personality and must not be used to make any judgment about you. The levels were defined for this class exercise; they are not standards from the original paper.
+    <span class="zh">分數越高，代表越傾向追求這家公司的工作機會。這份分數只反映你對「這家虛構公司」的反應，不是能力或性格測驗，也不能用來做任何判斷。分段是課堂練習自訂的，不是原論文的標準。</span>
   </div>
 </section>
 
 </div></main>
 <script>
 (function () {
-  // 部署 Apps Script 後，把網頁應用程式網址貼在這裡（這是公開網址，不是密鑰）
+  // Public web-app URL of the Google Apps Script (not a secret).
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbzeYzRvyK3zZCht3Lrb7MKbVAb84aktzUDIEUalHu8ZIsWqp-Z14yOa3B4SJEdQCqXV/exec";
 
+  // Original English item text (unaltered). No Chinese translation is added to the items.
   var ITEMS = [
     "I would accept a job offer from this company.",
     "I would make this company one of my first choices as an employer.",
@@ -110,6 +131,25 @@
 
   var form = document.getElementById("form");
   var err = document.getElementById("err");
+
+  // ---- language toggle: English only (default) <-> English + Chinese ----
+  var langBtn = document.getElementById("lang");
+  langBtn.addEventListener("click", function () {
+    var bi = !document.body.classList.contains("bi");
+    document.body.classList.toggle("bi", bi);
+    langBtn.textContent = bi ? "English only" : "English + 中文";
+    langBtn.setAttribute("aria-pressed", bi ? "true" : "false");
+  });
+
+  // Put an English line and a Chinese line into an element (text only, never HTML).
+  function setBi(el, en, zh) {
+    while (el.firstChild) el.removeChild(el.firstChild);
+    el.appendChild(document.createTextNode(en));
+    var z = document.createElement("span");
+    z.className = "zh";
+    z.textContent = zh;
+    el.appendChild(z);
+  }
 
   ITEMS.forEach(function (text, i) {
     var box = document.createElement("div");
@@ -140,8 +180,13 @@
     box.appendChild(scale);
     var ends = document.createElement("div");
     ends.className = "ends";
-    var a = document.createElement("span"); a.textContent = "Strongly disagree";
-    var b = document.createElement("span"); b.textContent = "Strongly agree";
+    var a = document.createElement("span");
+    a.appendChild(document.createTextNode("Strongly disagree"));
+    var az = document.createElement("span"); az.className = "zh"; az.textContent = "非常不同意"; a.appendChild(az);
+    var b = document.createElement("span");
+    b.style.textAlign = "right";
+    b.appendChild(document.createTextNode("Strongly agree"));
+    var bz = document.createElement("span"); bz.className = "zh"; bz.textContent = "非常同意"; b.appendChild(bz);
     ends.appendChild(a); ends.appendChild(b);
     box.appendChild(ends);
     form.appendChild(box);
@@ -171,50 +216,67 @@
     return { answers: answers, firstMissing: firstMissing };
   }
 
+  // Levels are defined for this class exercise (not from the original paper).
   function bandOf(mean) {
-    if (mean < 2.5) return ["追求意圖偏低", "你對這家公司的工作機會，追求意圖偏低。"];
-    if (mean < 3.6) return ["追求意圖中等", "你對這家公司的工作機會，追求意圖中等。"];
-    return ["追求意圖偏高", "你對這家公司的工作機會，追求意圖偏高。"];
+    if (mean < 2.5) return {
+      en: "Low intention to pursue", zh: "追求意圖偏低",
+      tEn: "Your intention to pursue a job at this company is low.", tZh: "你對這家公司的工作機會，追求意圖偏低。" };
+    if (mean < 3.6) return {
+      en: "Moderate intention to pursue", zh: "追求意圖中等",
+      tEn: "Your intention to pursue a job at this company is moderate.", tZh: "你對這家公司的工作機會，追求意圖中等。" };
+    return {
+      en: "High intention to pursue", zh: "追求意圖偏高",
+      tEn: "Your intention to pursue a job at this company is high.", tZh: "你對這家公司的工作機會，追求意圖偏高。" };
   }
 
+  var MSG = {
+    ok:       ["Your answers were submitted and recorded.", "你的作答已送出並記錄。"],
+    full:     ["Data collection has stopped, so your answers were not recorded. You can still see your score.", "目前已停止收集資料，你的作答沒有被記錄。你仍可看到自己的分數。"],
+    rejected: ["Your answers were not in the expected format and were not recorded. You can still see your score.", "作答資料格式不符，沒有被記錄。你仍可看到自己的分數。"],
+    error:    ["A storage error occurred, so your answers were not recorded. You can still see your score.", "儲存時發生錯誤，你的作答沒有被記錄。你仍可看到自己的分數。"],
+    network:  ["Could not reach the storage service. Your answers may not have been recorded. You can still see your score.", "無法連線到儲存服務，你的作答可能沒有被記錄。你仍可看到自己的分數。"],
+    test:     ["(Test mode: not connected to a spreadsheet, so your answers were not recorded.)", "（測試模式：尚未連接試算表，作答未被記錄。）"]
+  };
+
   var sending = false;
-  document.getElementById("submit").addEventListener("click", function () {
+  var submitBtn = document.getElementById("submit");
+  submitBtn.addEventListener("click", function () {
     if (sending) return;
     var r = collect();
     if (r.firstMissing >= 0) {
-      err.textContent = "還有題目沒有作答，請完成標示的題目。";
+      setBi(err, "Some items are not answered yet. Please complete the highlighted items.", "還有題目沒有作答，請完成標示的題目。");
       document.getElementById("item" + r.firstMissing).scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-    err.textContent = "";
+    while (err.firstChild) err.removeChild(err.firstChild);
     sending = true;
-    this.disabled = true;
+    submitBtn.disabled = true;
+    setBi(submitBtn, "Submitting…", "送出中…");
+    submitBtn.lastChild.className = "zh inl";
 
     var total = r.answers.reduce(function (s, v) { return s + v; }, 0);
     var mean = total / ITEMS.length;
     var band = bandOf(mean);
     document.getElementById("total").textContent = String(total);
     document.getElementById("mean").textContent = mean.toFixed(1);
-    document.getElementById("band").textContent = band[0];
-    document.getElementById("bandText").textContent = band[1];
+    setBi(document.getElementById("band"), band.en, band.zh);
+    setBi(document.getElementById("bandText"), band.tEn, band.tZh);
 
     var msg = document.getElementById("saveMsg");
-    var btn = this;
-    btn.textContent = "送出中…";
-    // ok = true 才表示後端真的存進試算表；其他情況都要明確告訴受測者沒有記錄
-    function done(text, ok) {
-      msg.textContent = text;
-      msg.className = ok ? "en" : "err";
+    // ok = true only when the server really stored the answers.
+    function done(key, ok) {
+      setBi(msg, MSG[key][0], MSG[key][1]);
+      msg.className = ok ? "" : "bad";
       show("s3");
     }
 
     if (ENDPOINT.indexOf("script.google.com") === -1) {
-      done("（測試模式：尚未連接試算表，作答未被記錄。）", false);
+      done("test", false);
       return;
     }
 
-    // text/plain 可以避免瀏覽器的預檢請求；只送 answers，時間與匿名編號由後端產生。
-    // 不用 no-cors：no-cors 讀不到後端的回覆，無法知道有沒有存成功。
+    // text/plain avoids a CORS preflight. Only "answers" is sent; time and anonymous ID are created by the server.
+    // Not using no-cors: it hides the server's reply, so we could not know whether saving worked.
     var ctrl = (typeof AbortController === "function") ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
     fetch(ENDPOINT, {
@@ -228,18 +290,13 @@
     }).then(function (text) {
       clearTimeout(timer);
       var t = String(text).trim();
-      if (t === "ok") {
-        done("你的作答已送出並記錄。", true);
-      } else if (t === "full") {
-        done("目前已停止收集資料，你的作答沒有被記錄。你仍可看到自己的分數。", false);
-      } else if (t === "rejected") {
-        done("作答資料格式不符，沒有被記錄。你仍可看到自己的分數。", false);
-      } else {
-        done("儲存時發生錯誤，你的作答沒有被記錄。你仍可看到自己的分數。", false);
-      }
+      if (t === "ok") done("ok", true);
+      else if (t === "full") done("full", false);
+      else if (t === "rejected") done("rejected", false);
+      else done("error", false);
     }).catch(function () {
       clearTimeout(timer);
-      done("無法連線到儲存服務，你的作答可能沒有被記錄。你仍可看到自己的分數。", false);
+      done("network", false);
     });
   });
 })();
