@@ -199,22 +199,47 @@
     document.getElementById("bandText").textContent = band[1];
 
     var msg = document.getElementById("saveMsg");
-    function done(text) { msg.textContent = text; show("s3"); }
+    var btn = this;
+    btn.textContent = "送出中…";
+    // ok = true 才表示後端真的存進試算表；其他情況都要明確告訴受測者沒有記錄
+    function done(text, ok) {
+      msg.textContent = text;
+      msg.className = ok ? "en" : "err";
+      show("s3");
+    }
 
     if (ENDPOINT.indexOf("script.google.com") === -1) {
-      done("（測試模式：尚未連接試算表，作答未被記錄。）");
+      done("（測試模式：尚未連接試算表，作答未被記錄。）", false);
       return;
     }
-    // text/plain 可以避免瀏覽器的預檢請求；只送 answers，時間與匿名編號由後端產生
+
+    // text/plain 可以避免瀏覽器的預檢請求；只送 answers，時間與匿名編號由後端產生。
+    // 不用 no-cors：no-cors 讀不到後端的回覆，無法知道有沒有存成功。
+    var ctrl = (typeof AbortController === "function") ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
     fetch(ENDPOINT, {
       method: "POST",
-      mode: "no-cors",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ answers: r.answers })
-    }).then(function () {
-      done("你的作答已送出。");
+      body: JSON.stringify({ answers: r.answers }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      if (!res.ok) throw new Error("http " + res.status);
+      return res.text();
+    }).then(function (text) {
+      clearTimeout(timer);
+      var t = String(text).trim();
+      if (t === "ok") {
+        done("你的作答已送出並記錄。", true);
+      } else if (t === "full") {
+        done("目前已停止收集資料，你的作答沒有被記錄。你仍可看到自己的分數。", false);
+      } else if (t === "rejected") {
+        done("作答資料格式不符，沒有被記錄。你仍可看到自己的分數。", false);
+      } else {
+        done("儲存時發生錯誤，你的作答沒有被記錄。你仍可看到自己的分數。", false);
+      }
     }).catch(function () {
-      done("作答可能沒有成功送出，但你仍可看到自己的分數。");
+      clearTimeout(timer);
+      done("無法連線到儲存服務，你的作答可能沒有被記錄。你仍可看到自己的分數。", false);
     });
   });
 })();
