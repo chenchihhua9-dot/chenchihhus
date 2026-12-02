@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>追求意圖測驗 | Intentions to Pursue（課堂練習）</title>
+<style>
+  :root{--ink:#1c2333;--blue:#1f3a8a;--line:#d9deea;--soft:#f3f5fb;--warn:#b3186d;--warnbg:#fdf0f7}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:18px;line-height:1.7}
+  header{border-bottom:3px solid var(--blue);padding:18px 16px 12px}
+  .wrap{max-width:760px;margin:0 auto}
+  h1{margin:0;font-size:24px;line-height:1.4;color:var(--blue)}
+  header p{margin:4px 0 0;color:#4a5370;font-size:15px}
+  main{padding:20px 16px 60px}
+  section{display:none}
+  section.on{display:block}
+  h2{font-size:21px;color:var(--blue);margin:0 0 10px}
+  .box{background:var(--soft);border-left:5px solid var(--blue);padding:12px 16px;margin:14px 0;border-radius:4px}
+  .box.w{background:var(--warnbg);border-left-color:var(--warn)}
+  .box strong.t{display:block;color:var(--blue)}
+  .box.w strong.t{color:var(--warn)}
+  .en{color:#4a5370;font-size:16px}
+  .src{font-size:14px;color:#4a5370;word-break:break-word}
+  .item{border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0}
+  .item.miss{border-color:var(--warn);background:var(--warnbg)}
+  .q{font-weight:600;margin:0 0 10px}
+  .scale{display:flex;align-items:stretch;gap:6px}
+  .scale label{flex:1;text-align:center;border:1px solid var(--line);border-radius:8px;padding:8px 0;cursor:pointer;font-weight:700;background:#fff}
+  .scale input{position:absolute;opacity:0;pointer-events:none}
+  .scale label:has(input:checked){background:var(--blue);border-color:var(--blue);color:#fff}
+  .scale label:has(input:focus-visible){outline:3px solid #6d3fc4}
+  .ends{display:flex;justify-content:space-between;font-size:13px;color:#4a5370;margin-top:4px}
+  button.main{font:inherit;font-weight:700;font-size:18px;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px 22px;cursor:pointer;margin-top:10px}
+  button.main[disabled]{opacity:.5;cursor:default}
+  .err{color:var(--warn);font-weight:700;margin:8px 0}
+  .score{font-size:36px;font-weight:800;color:var(--blue);line-height:1.2}
+  table{border-collapse:collapse;width:100%;margin:12px 0}
+  td,th{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  th{background:var(--soft);color:var(--blue)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>追求意圖測驗</h1>
+  <p>Intentions to Pursue｜課堂練習用</p>
+</div></header>
+<main><div class="wrap">
+
+<!-- 1 說明與同意 -->
+<section id="s1" class="on">
+  <h2>說明與同意</h2>
+  <p>請先閱讀下面這家公司的簡介，想像你正在找工作、剛看到這家公司的徵才資料。接著請依照你的真實想法，回答 5 個關於這家公司的敘述，沒有對錯之分。作答約需 2 分鐘。</p>
+  <div class="box">
+    <strong class="t">公司簡介（虛構公司，僅供課堂練習）</strong>
+    <p>青禾科技股份有限公司（Qinghe Technology Co.）是一家總部位於台北、員工約 800 人的軟體公司，開發給中小型零售業使用的庫存與訂單管理系統。公司提供彈性上下班時間、每年 40 小時的進修補助，以及新人導師制度。目前正在招募各科系畢業生擔任助理工程師、客服專員與行銷企劃。</p>
+    <p class="en">Qinghe Technology Co. is a Taipei-based software company with about 800 employees that builds inventory and order management systems for small and mid-sized retailers. It offers flexible working hours, 40 hours of paid training per year, and a mentoring program for new hires. It is currently recruiting graduates from all majors as assistant engineers, customer-service specialists, and marketing planners.</p>
+  </div>
+  <div class="box w">
+    <strong class="t">關於你的資料</strong>
+    本頁不蒐集姓名、學號、Email 與電話，只記錄你的作答內容、作答時間與系統自動產生的匿名編號。你可以隨時關閉頁面，未按「送出」就不會留下任何紀錄。
+  </div>
+  <div class="box">
+    <strong class="t">量表來源</strong>
+    <span class="src">本測驗為 Highhouse, Lievens 與 Sinar 所發展之組織吸引力量表（Organizational Attraction）中的「追求意圖」（Intentions to pursue）分量表。題目為英文原文，未經改寫。<br>
+    Highhouse, S., Lievens, F., &amp; Sinar, E. F. (2003). Measuring attraction to organizations. <i>Educational and Psychological Measurement, 63</i>(6), 986–1001. https://doi.org/10.1177/0013164403258403<br>
+    作者接受稿標示為 CC BY-NC-ND 4.0，本頁僅供課堂非商業練習。</span>
+  </div>
+  <button class="main" id="start" type="button">我已閱讀並同意，開始作答</button>
+</section>
+
+<!-- 2 題目 -->
+<section id="s2">
+  <h2>題目</h2>
+  <p>請依你對上述青禾科技的看法作答。<br><span class="en">1 = Strongly disagree，5 = Strongly agree</span></p>
+  <form id="form" novalidate></form>
+  <div class="err" id="err" role="alert"></div>
+  <button class="main" id="submit" type="button">送出</button>
+</section>
+
+<!-- 3 結果 -->
+<section id="s3">
+  <h2>謝謝你的作答</h2>
+  <p id="saveMsg" class="en"></p>
+  <table>
+    <tr><th>總分（5 到 25）</th><td><span class="score" id="total"></span></td></tr>
+    <tr><th>平均（1 到 5）</th><td><span class="score" id="mean"></span></td></tr>
+    <tr><th>分段</th><td id="band"></td></tr>
+  </table>
+  <p id="bandText"></p>
+  <div class="box">
+    <strong class="t">補充說明</strong>
+    分數越高，代表越傾向追求這家公司的工作機會。這份分數只反映你對「這家虛構公司」的反應，不是能力或性格測驗，也不能用來做任何判斷。分段是課堂練習自訂的，不是原論文的標準。
+  </div>
+</section>
+
+</div></main>
+<script>
+(function () {
+  // 部署 Apps Script 後，把網頁應用程式網址貼在這裡（這是公開網址，不是密鑰）
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbzeYzRvyK3zZCht3Lrb7MKbVAb84aktzUDIEUalHu8ZIsWqp-Z14yOa3B4SJEdQCqXV/exec";
+
+  var ITEMS = [
+    "I would accept a job offer from this company.",
+    "I would make this company one of my first choices as an employer.",
+    "If this company invited me for a job interview, I would go.",
+    "I would exert a great deal of effort to work for this company.",
+    "I would recommend this company to a friend looking for a job."
+  ];
+
+  var form = document.getElementById("form");
+  var err = document.getElementById("err");
+
+  ITEMS.forEach(function (text, i) {
+    var box = document.createElement("div");
+    box.className = "item";
+    box.id = "item" + i;
+    var q = document.createElement("p");
+    q.className = "q";
+    q.textContent = (i + 1) + ". " + text;
+    box.appendChild(q);
+    var scale = document.createElement("div");
+    scale.className = "scale";
+    scale.setAttribute("role", "radiogroup");
+    scale.setAttribute("aria-label", "Item " + (i + 1));
+    for (var v = 1; v <= 5; v++) {
+      var lab = document.createElement("label");
+      var inp = document.createElement("input");
+      inp.type = "radio";
+      inp.name = "q" + i;
+      inp.value = String(v);
+      inp.addEventListener("change", function () {
+        this.closest(".item").classList.remove("miss");
+        if (!form.querySelector(".item.miss")) err.textContent = "";
+      });
+      lab.appendChild(inp);
+      lab.appendChild(document.createTextNode(String(v)));
+      scale.appendChild(lab);
+    }
+    box.appendChild(scale);
+    var ends = document.createElement("div");
+    ends.className = "ends";
+    var a = document.createElement("span"); a.textContent = "Strongly disagree";
+    var b = document.createElement("span"); b.textContent = "Strongly agree";
+    ends.appendChild(a); ends.appendChild(b);
+    box.appendChild(ends);
+    form.appendChild(box);
+  });
+
+  function show(id) {
+    ["s1", "s2", "s3"].forEach(function (s) {
+      document.getElementById(s).className = (s === id) ? "on" : "";
+    });
+    window.scrollTo(0, 0);
+  }
+
+  document.getElementById("start").addEventListener("click", function () { show("s2"); });
+
+  function collect() {
+    var answers = [], firstMissing = -1;
+    for (var i = 0; i < ITEMS.length; i++) {
+      var c = form.querySelector('input[name="q' + i + '"]:checked');
+      if (c) {
+        answers.push(parseInt(c.value, 10));
+      } else {
+        answers.push(null);
+        document.getElementById("item" + i).classList.add("miss");
+        if (firstMissing < 0) firstMissing = i;
+      }
+    }
+    return { answers: answers, firstMissing: firstMissing };
+  }
+
+  function bandOf(mean) {
+    if (mean < 2.5) return ["追求意圖偏低", "你對這家公司的工作機會，追求意圖偏低。"];
+    if (mean < 3.6) return ["追求意圖中等", "你對這家公司的工作機會，追求意圖中等。"];
+    return ["追求意圖偏高", "你對這家公司的工作機會，追求意圖偏高。"];
+  }
+
+  var sending = false;
+  document.getElementById("submit").addEventListener("click", function () {
+    if (sending) return;
+    var r = collect();
+    if (r.firstMissing >= 0) {
+      err.textContent = "還有題目沒有作答，請完成標示的題目。";
+      document.getElementById("item" + r.firstMissing).scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    err.textContent = "";
+    sending = true;
+    this.disabled = true;
+
+    var total = r.answers.reduce(function (s, v) { return s + v; }, 0);
+    var mean = total / ITEMS.length;
+    var band = bandOf(mean);
+    document.getElementById("total").textContent = String(total);
+    document.getElementById("mean").textContent = mean.toFixed(1);
+    document.getElementById("band").textContent = band[0];
+    document.getElementById("bandText").textContent = band[1];
+
+    var msg = document.getElementById("saveMsg");
+    function done(text) { msg.textContent = text; show("s3"); }
+
+    if (ENDPOINT.indexOf("script.google.com") === -1) {
+      done("（測試模式：尚未連接試算表，作答未被記錄。）");
+      return;
+    }
+    // text/plain 可以避免瀏覽器的預檢請求；只送 answers，時間與匿名編號由後端產生
+    fetch(ENDPOINT, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ answers: r.answers })
+    }).then(function () {
+      done("你的作答已送出。");
+    }).catch(function () {
+      done("作答可能沒有成功送出，但你仍可看到自己的分數。");
+    });
+  });
+})();
+</script>
+</body>
+</html>
